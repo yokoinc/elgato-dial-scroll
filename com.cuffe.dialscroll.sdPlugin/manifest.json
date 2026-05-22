@@ -1,0 +1,50 @@
+{
+  "SDKVersion": 2,
+  "Author": "Grégory Cuffel",
+  "Name": "Dial Scroll",
+  "Description": "Cadran configurable : la rotation envoie une touche par tick avec courbe d'accélération paramétrable, l'appui et le tap envoient leur propre touche, le tout avec modificateurs Ctrl/Alt/Shift, titre affiché sur l'écran du cadran et filtre par application au premier plan.",
+  "Version": "3.1.1",
+  "Icon": "icon",
+  "Category": "Dial Scroll",
+  "CategoryIcon": "icon",
+  "URL": "https://github.com/yokoinc/",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "6.0"
+  },
+  "CodePath": "run.bat",
+  "Actions": [
+    {
+      "UUID": "com.cuffe.dialscroll.scroll",
+      "Name": "Scroll par tick",
+      "Icon": "actions/scroll",
+      "Tooltip": "Cadran configurable : touche répétée par tick de rotation (accélération en courbe), plus touche d'appui et touche de tap, avec modificateurs Ctrl/Alt/Shift et filtre par application.",
+      "PropertyInspectorPath": "propertyInspector/inspector.html",
+      "Controllers": ["Encoder"],
+      "DisableAutomaticStates": true,
+      "Encoder": {
+        "background": "actions/scroll",
+        "Icon": "actions/scroll",
+        "StackColor": "#000000",
+        "TriggerDescription": {
+          "Rotate": "Envoie la touche configurée par tick",
+          "Push": "Touche d'appui (configurable)",
+          "Touch": "Touche de tap (configurable)",
+          "LongTouch": "—"
+        }
+      },
+      "States": [
+        {
+          "Image": "actions/scroll",
+          "TitleAlignment": "middle",
+          "FontSize": "12"
+        }
+      ]
+    }
+  ]
+}

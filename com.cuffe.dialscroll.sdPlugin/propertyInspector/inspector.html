@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dial Scroll — réglages</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg:      #2d2d2d;
+    --bg2:     #262626;
+    --fg:      #d8d8d8;
+    --muted:   #8a8a8a;
+    --border:  #3d3d3d;
+    --accent:  #4f8cc9;
+  }
+  body {
+    margin: 0;
+    padding: 8px 12px 16px;
+    font: 12px -apple-system, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  fieldset {
+    margin: 8px 0;
+    padding: 6px 10px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  legend {
+    padding: 0 6px;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 5px 0;
+  }
+  .row > label {
+    flex: 0 0 130px;
+    color: var(--muted);
+    text-align: right;
+  }
+  .row select, .row input[type="number"], .row input[type="text"] {
+    flex: 1;
+    background: #1f1f1f;
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 6px;
+    font: inherit;
+  }
+  .row input[type="number"] { max-width: 90px; }
+  .row select:focus, .row input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .mods {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    color: var(--fg);
+  }
+  .mods label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .mods input[type="checkbox"] { accent-color: var(--accent); }
+  .hint {
+    margin: 10px 0 0;
+    padding: 6px 8px;
+    background: var(--bg2);
+    border-left: 2px solid var(--accent);
+    color: var(--muted);
+    line-height: 1.4;
+    font-size: 11px;
+  }
+  .unit { color: var(--muted); margin-left: 4px; }
+</style>
+</head>
+<body>
+
+<fieldset>
+  <legend>Général</legend>
+  <div class="row">
+    <label for="title">Titre sur l'écran</label>
+    <input type="text" id="title" placeholder="ex. Images" maxlength="32">
+  </div>
+  <div class="row">
+    <label for="appFilter">Filtre application</label>
+    <input type="text" id="appFilter" placeholder="(vide = toujours)" maxlength="64">
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Rotation du cadran</legend>
+  <div class="row">
+    <label for="keyCw">Sens horaire</label>
+    <select id="keyCw"></select>
+  </div>
+  <div class="row">
+    <label for="keyCcw">Sens antihoraire</label>
+    <select id="keyCcw"></select>
+  </div>
+  <div class="row">
+    <label>Modificateurs</label>
+    <div class="mods">
+      <label><input type="checkbox" id="rotCtrl">  Ctrl</label>
+      <label><input type="checkbox" id="rotAlt">   Alt</label>
+      <label><input type="checkbox" id="rotShift"> Shift</label>
+    </div>
+  </div>
+  <div class="row">
+    <label for="curve">Courbe d'accélération</label>
+    <select id="curve">
+      <option value="1.0">Linéaire — 15 ticks → 15 appuis</option>
+      <option value="1.15">Douce — 15 ticks → ≈23 appuis</option>
+      <option value="1.30">Moyenne — 15 ticks → ≈33 appuis</option>
+      <option value="1.50">Forte — 15 ticks → ≈58 appuis (capé par plafond)</option>
+      <option value="1.70">Très forte — 15 ticks → ≈104 appuis (capé)</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="delayMs">Délai entre appuis</label>
+    <input type="number" id="delayMs" min="0" max="100" step="1"><span class="unit">ms</span>
+  </div>
+  <div class="row">
+    <label for="maxPresses">Plafond par à-coup</label>
+    <input type="number" id="maxPresses" min="1" max="50" step="1">
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Appui sur le cadran</legend>
+  <div class="row">
+    <label for="pushKey">Touche</label>
+    <select id="pushKey"></select>
+  </div>
+  <div class="row">
+    <label>Modificateurs</label>
+    <div class="mods">
+      <label><input type="checkbox" id="pushCtrl">  Ctrl</label>
+      <label><input type="checkbox" id="pushAlt">   Alt</label>
+      <label><input type="checkbox" id="pushShift"> Shift</label>
+    </div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Tap sur la zone tactile</legend>
+  <div class="row">
+    <label for="tapKey">Touche</label>
+    <select id="tapKey"></select>
+  </div>
+  <div class="row">
+    <label>Modificateurs</label>
+    <div class="mods">
+      <label><input type="checkbox" id="tapCtrl">  Ctrl</label>
+      <label><input type="checkbox" id="tapAlt">   Alt</label>
+      <label><input type="checkbox" id="tapShift"> Shift</label>
+    </div>
+  </div>
+</fieldset>
+
+<div class="hint">
+  <b>Filtre application</b> : si renseigné, les touches ne sont envoyées que si le titre de la fenêtre au premier plan contient ce texte (sensible ni à la casse ni à l'accent ascii). Utile pour que le cadran ne défile pas accidentellement dans ton éditeur quand tu voulais piloter ton viewer.
+</div>
+
+<script>
+const NAV_KEYS = [
+  { value: 40,  label: "Flèche Bas (↓)" },
+  { value: 38,  label: "Flèche Haut (↑)" },
+  { value: 39,  label: "Flèche Droite (→)" },
+  { value: 37,  label: "Flèche Gauche (←)" },
+  { value: 34,  label: "Page suivante (PageDown)" },
+  { value: 33,  label: "Page précédente (PageUp)" },
+  { value: 36,  label: "Début (Home)" },
+  { value: 35,  label: "Fin (End)" },
+  { value: 45,  label: "Insertion" },
+  { value: 46,  label: "Suppr" },
+  { value: 32,  label: "Espace" },
+  { value: 13,  label: "Entrée" },
+  { value: 9,   label: "Tab" },
+  { value: 27,  label: "Échap" },
+  { value: 112, label: "F1" },  { value: 113, label: "F2" },  { value: 114, label: "F3" },
+  { value: 115, label: "F4" },  { value: 116, label: "F5" },  { value: 117, label: "F6" },
+  { value: 118, label: "F7" },  { value: 119, label: "F8" },  { value: 120, label: "F9" },
+  { value: 121, label: "F10" }, { value: 122, label: "F11" }, { value: 123, label: "F12" }
+];
+
+const DEFAULTS = {
+  keyCw: 40, keyCcw: 38,
+  rotCtrl: false, rotAlt: false, rotShift: false,
+  curve: 1.0, delayMs: 0, maxPresses: 30,
+  pushKey: 0, pushCtrl: false, pushAlt: false, pushShift: false,
+  tapKey: 0,  tapCtrl: false,  tapAlt: false,  tapShift: false,
+  title: "", appFilter: ""
+};
+
+let websocket  = null;
+let pluginUUID = null;
+let actionInfo = null;
+let settings   = { ...DEFAULTS };
+
+function fillSelect(id, withNone) {
+  const sel = document.getElementById(id);
+  sel.innerHTML = "";
+  if (withNone) {
+    const o = document.createElement("option");
+    o.value = "0"; o.textContent = "Aucune"; sel.appendChild(o);
+  }
+  NAV_KEYS.forEach(k => {
+    const o = document.createElement("option");
+    o.value = String(k.value); o.textContent = k.label;
+    sel.appendChild(o);
+  });
+}
+
+function uiToSettings() {
+  return {
+    title:      document.getElementById("title").value,
+    appFilter:  document.getElementById("appFilter").value,
+    keyCw:      parseInt(document.getElementById("keyCw").value, 10),
+    keyCcw:     parseInt(document.getElementById("keyCcw").value, 10),
+    rotCtrl:    document.getElementById("rotCtrl").checked,
+    rotAlt:     document.getElementById("rotAlt").checked,
+    rotShift:   document.getElementById("rotShift").checked,
+    curve:      parseFloat(document.getElementById("curve").value),
+    delayMs:    Math.max(0, parseInt(document.getElementById("delayMs").value, 10) || 0),
+    maxPresses: Math.max(1, parseInt(document.getElementById("maxPresses").value, 10) || 1),
+    pushKey:    parseInt(document.getElementById("pushKey").value, 10),
+    pushCtrl:   document.getElementById("pushCtrl").checked,
+    pushAlt:    document.getElementById("pushAlt").checked,
+    pushShift:  document.getElementById("pushShift").checked,
+    tapKey:     parseInt(document.getElementById("tapKey").value, 10),
+    tapCtrl:    document.getElementById("tapCtrl").checked,
+    tapAlt:     document.getElementById("tapAlt").checked,
+    tapShift:   document.getElementById("tapShift").checked
+  };
+}
+
+function settingsToUI() {
+  document.getElementById("title").value      = settings.title || "";
+  document.getElementById("appFilter").value  = settings.appFilter || "";
+  document.getElementById("keyCw").value      = settings.keyCw;
+  document.getElementById("keyCcw").value     = settings.keyCcw;
+  document.getElementById("rotCtrl").checked  = !!settings.rotCtrl;
+  document.getElementById("rotAlt").checked   = !!settings.rotAlt;
+  document.getElementById("rotShift").checked = !!settings.rotShift;
+  document.getElementById("curve").value      = settings.curve;
+  document.getElementById("delayMs").value    = settings.delayMs;
+  document.getElementById("maxPresses").value = settings.maxPresses;
+  document.getElementById("pushKey").value    = settings.pushKey;
+  document.getElementById("pushCtrl").checked = !!settings.pushCtrl;
+  document.getElementById("pushAlt").checked  = !!settings.pushAlt;
+  document.getElementById("pushShift").checked= !!settings.pushShift;
+  document.getElementById("tapKey").value     = settings.tapKey;
+  document.getElementById("tapCtrl").checked  = !!settings.tapCtrl;
+  document.getElementById("tapAlt").checked   = !!settings.tapAlt;
+  document.getElementById("tapShift").checked = !!settings.tapShift;
+}
+
+function saveSettings() {
+  if (!websocket || websocket.readyState !== 1) return;
+  settings = uiToSettings();
+  websocket.send(JSON.stringify({
+    event:   "setSettings",
+    context: pluginUUID,
+    payload: settings
+  }));
+}
+
+function bindAll() {
+  const ids = [
+    "title","appFilter",
+    "keyCw","keyCcw","rotCtrl","rotAlt","rotShift",
+    "curve","delayMs","maxPresses",
+    "pushKey","pushCtrl","pushAlt","pushShift",
+    "tapKey","tapCtrl","tapAlt","tapShift"
+  ];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    const evt = (el.tagName === "INPUT" && (el.type === "text" || el.type === "number")) ? "input" : "change";
+    el.addEventListener(evt, saveSettings);
+  });
+}
+
+function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+  pluginUUID = inUUID;
+  try { actionInfo = JSON.parse(inActionInfo); } catch (e) { actionInfo = {}; }
+
+  const existing = actionInfo && actionInfo.payload && actionInfo.payload.settings;
+  if (existing && typeof existing === "object") {
+    settings = { ...DEFAULTS, ...existing };
+  }
+
+  fillSelect("keyCw",   false);
+  fillSelect("keyCcw",  false);
+  fillSelect("pushKey", true);
+  fillSelect("tapKey",  true);
+  settingsToUI();
+  bindAll();
+
+  websocket = new WebSocket("ws://127.0.0.1:" + inPort);
+  websocket.onopen = () => {
+    websocket.send(JSON.stringify({ event: inRegisterEvent, uuid: inUUID }));
+  };
+  websocket.onmessage = (e) => {
+    try {
+      const data = JSON.parse(e.data);
+      if (data.event === "didReceiveSettings" && data.payload && data.payload.settings) {
+        settings = { ...DEFAULTS, ...data.payload.settings };
+        settingsToUI();
+      }
+    } catch (err) { /* ignore */ }
+  };
+}
+</script>
+
+</body>
+</html>
