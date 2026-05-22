@@ -6,6 +6,14 @@ Conçu à l'origine pour faire défiler les images d'une étude radiologique ima
 
 100% PowerShell + .NET via P/Invoke `SendInput` — **aucun outil de dev requis** ni côté utilisateur ni côté machine de build. Tout est lisible dans `plugin.ps1`.
 
+## Plateformes supportées
+
+| OS | État | Notes |
+|---|---|---|
+| Windows 10 / 11 | ✅ Supporté | Plateforme de référence, c'est ce qui est livré ici. |
+| macOS | ❌ Non supporté | Faisable mais demanderait une réécriture en Swift : les API utilisées (`SendInput`, `GetForegroundWindow` de `user32.dll`) sont spécifiques à Windows. Sur Mac il faudrait `CGEventPost` + `NSWorkspace`, plus la gestion des permissions Accessibilité. |
+| Linux | ❌ Hors de portée | L'application Stream Deck d'Elgato n'existe pas sur Linux : le format `.streamDeckPlugin` n'y est pas chargeable. La communauté Linux utilise [`streamdeck-ui`](https://github.com/streamdeck-linux-gui/streamdeck-linux-gui) (Python), avec son propre système de plugins — ce serait un autre projet, pas un port. |
+
 ## Installation
 
 1. Quitter l'application Stream Deck.
