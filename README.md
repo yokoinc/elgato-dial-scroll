@@ -69,4 +69,4 @@ Set `$script:Debug = $true` at the top of `plugin.ps1` to also log ignored event
 
 ## Author
 
-Grégory Cuffel — personal code, no support guaranteed. Do whatever you want with it.
+**yokoinc** — personal code, no support guaranteed. Do whatever you want with it.
